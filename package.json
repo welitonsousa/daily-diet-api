@@ -1,0 +1,32 @@
+{
+  "name": "daily-diet-api",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/server.ts",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "node --env-file .env --watch src/server.ts",
+    "migrate": "dotenv -e .env knex migrate:make $(date +\"%Y%m%d%H%M%S\")",
+    "migrate-run": "dotenv -e .env knex migrate:latest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "dotenv-cli": "^10.0.0",
+    "fastify": "^5.5.0",
+    "fastify-type-provider-zod": "5.0.3",
+    "knex": "^3.1.0",
+    "pg": "^8.16.3",
+    "typescript": "^5.9.2",
+    "zod": "^4.0.17"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "sqlite3": "^5.1.7",
+    "ts-node": "^10.9.2"
+  }
+}
